@@ -10,9 +10,9 @@
 
 **What are Observables? Give some real use cases**
 
-**What's the difference between Subject and RepeatableSubject?
+**What's the difference between Subject and RepeatableSubject?**
 
-**How to send data from and to a Component?
+**How to send data from and to a Component?**
 
 **What's the difference between a Directive and a Component Angular?**
 
