@@ -1,7 +1,7 @@
 
 
 
-**1. What are Callbacks e Promises? How Promises solve the callback hell problem?**
+**1. What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
@@ -23,6 +23,7 @@ The Promise object represents the eventual completion (or failure) of an asynchr
 
 Before Promises, to be able to use the result of an asyncronous calls into another callback in sequence, you had to implement the callbacks inside the others, what is called callback hell: 
 
+```
 doSomething(function(result) { 
 doSomethingElse(result, function(newResult) { 
 doThirdThing(newResult, function(finalResult) { 
@@ -30,9 +31,10 @@ console.log('Got the final result: ' + finalResult);
 },failureCallback); 
 }, failureCallback); 
 }, failureCallback);
-
+```
 With Promises you can simply chain the callbacks to get the same result:
 
+```
 doSomething().then(function(result) { 
 return doSomethingElse(result); 
 }) 
@@ -43,9 +45,10 @@ return doThirdThing(newResult);
 console.log('Got the final result: ' + finalResult); 
 }) 
 .catch(failureCallback);
-
+```
 	
-Describe the async/await keywords	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+**2. Describe the async/await keywords**	
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
 
 Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
 
