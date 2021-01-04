@@ -1,11 +1,12 @@
 
 
 
-What are Callbacks e Promises? How Promises solve tha callback hell problem?	
+**1. What are Callbacks e Promises? How Promises solve the callback hell problem?**
+
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
-	A Callback is a function passed as an argument to another function:
-
+A Callback is a function passed as an argument to another function:
+```
 function myDisplayer(some) {
   document.getElementById("demo").innerHTML = some;
 }
@@ -16,6 +17,7 @@ function myCalculator(num1, num2, myCallback) {
 }
 
 myCalculator(5, 5, myDisplayer);
+```
 
 The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
 
