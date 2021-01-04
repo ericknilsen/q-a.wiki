@@ -71,10 +71,11 @@ asyncCall();
 Because of await keyword, asyncCall() will be frozen until resolveAfter2Secouds() is completed. If we remove await, the execution continues and prints undefined.
 
 **3. What is Closure in Javascript?**
+
 When you create a function in Javascript, a closure is created and gives you access to the outer scope from inside the function and remembers the lexical environment it was declared.  
 
 Consider the example:
-
+```javascript
 function sum(x) {
 	return (y) => x+y;
 }
@@ -83,25 +84,25 @@ let sum5 = sum(5);
 let sum10 = sum(10);
 console.log(sum5(2)); // 7
 console.log(sum10(2)); // 12
+```
+add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
 
-add5 and add10 are both closures. They share the same function body definition, but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
-
-Is Javascript single-threaded or multithreaded?
+**4. Is Javascript single-threaded or multithreaded?**
 
 In the context of programming, Parallelism is the utilization of multiple threads in an operating system. Routines are able to run at the same time regardless of execution order. JavaScript, however, is single-threaded and only one line of code can be executed at any given time.
 
 Javascript is non-blocking. It means that your program can wait for I/O while it processes something else. Javascript uses events and callbacks to notify your program that an I/O operation is finished. 
 
-How does Event Loop work in Javascript?
-	https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
+**5. How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
 
-	Javascript processes events in a sincronous way from an event queue (FIFO): 
-	while (queue.waitForMessage()) { 
-queue.processNextMessage(); 
+Javascript processes events in a sincronous way from an event queue (FIFO): 
+```javascript
+while (queue.waitForMessage()) { 
+   queue.processNextMessage(); 
 }
+```
 
-Every time a new event is triggered (e.g. button clicked), a new message is added to the queue.
-	Every message is fully processed before it processes a new one. 
+Every time a new event is triggered (e.g. button clicked), a new message is added to the queue. Every message is fully processed before it processes a new one. 
 
 
 Explique como parâmetros podem ser passados a uma função Javascript
