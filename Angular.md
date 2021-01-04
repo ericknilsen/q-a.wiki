@@ -6,40 +6,45 @@ Directives add behaviour to an existing DOM element or an existing component ins
 import {Directive} from '@angular/core'; 
 
 @Directive({ 
-selector: "[logOnClick]", 
-hostListeners: { 'click': 'onClick()', }, 
+   selector: "[logOnClick]", 
+   hostListeners: { 'click': 'onClick()', }, 
 }) 
 class LogOnClick { 
-constructor() {} 
-onClick() { console.log('Element clicked!'); } 
+   constructor() {} 
+   onClick() { console.log('Element clicked!'); } 
 }
 ```
 	
 Which would be used like so:
 
+```html
 <button logOnClick>I log when clicked!</button>
+```
 
 A component, rather than adding/modifying behaviour, actually creates its own view (hierarchy of DOM elements) with attached behaviour. 
 
+```javascript
 import {Component, View} from '@angular/core'; 
 @Component({ 
-selector: 'contact-card', 
-template: `<div> <h1>{{name}}</h1> <p>{{city}}</p> </div>` 
+   selector: 'contact-card', 
+   template: `<div> <h1>{{name}}</h1> <p>{{city}}</p> </div>` 
 }) 
 class ContactCard { 
-@Input() name: string 
-@Input() city: string 
-constructor() {}
+   @Input() name: string 
+   @Input() city: string 
+   constructor() {}
  }
+```
 
 Which would be used like so:
+```html
 <contact-card [name]="'foo'" [city]="'bar'"></contact-card>
+```
 
-
-What's the difference between one-way-data-binding and two-way-data-binding in Angular?
+**What's the difference between one-way-data-binding and two-way-data-binding in Angular?**
 https://angular.io/guide/two-way-binding
 
-In a parent/children relationship between components, a two-way-data-binding is observed when the data flow in both ways. It's performed when the parent sends a value to the child throught an @Input and receives a value from an @Output event from the child
+In a parent/children relationship between components, a two-way-data-binding is observed when the data flow in both ways. It's performed when the parent sends a value to the child through an @Input and receives a value from an @Output event from the child
 
 Parent:
 <app-sizer [(size)]="fontSizePx"></app-sizer>
