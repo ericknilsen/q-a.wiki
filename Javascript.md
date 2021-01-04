@@ -6,14 +6,14 @@
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
 A Callback is a function passed as an argument to another function:
-```
+```javascript
 function myDisplayer(some) {
-  document.getElementById("demo").innerHTML = some;
+   document.getElementById("demo").innerHTML = some;
 }
 
 function myCalculator(num1, num2, myCallback) {
-  let sum = num1 + num2;
-  myCallback(sum);
+   let sum = num1 + num2;
+   myCallback(sum);
 }
 
 myCalculator(5, 5, myDisplayer);
@@ -25,26 +25,23 @@ Before Promises, to be able to use the result of an asyncronous calls into anoth
 
 ```javascript
 doSomething(function(result) { 
-doSomethingElse(result, function(newResult) { 
-doThirdThing(newResult, function(finalResult) { 
-console.log('Got the final result: ' + finalResult); 
-},failureCallback); 
-}, failureCallback); 
+   doSomethingElse(result, function(newResult) { 
+      doThirdThing(newResult, function(finalResult) { 
+         console.log('Got the final result: ' + finalResult); 
+      },failureCallback); 
+   }, failureCallback); 
 }, failureCallback);
 ```
 With Promises you can simply chain the callbacks to get the same result:
 
-```
+```javascript
 doSomething().then(function(result) { 
-return doSomethingElse(result); 
-}) 
-.then(function(newResult) { 
-return doThirdThing(newResult); 
-}) 
-.then(function(finalResult) { 
-console.log('Got the final result: ' + finalResult); 
-}) 
-.catch(failureCallback);
+   return doSomethingElse(result); 
+}).then(function(newResult) { 
+   return doThirdThing(newResult); 
+}).then(function(finalResult) { 
+   console.log('Got the final result: ' + finalResult); 
+}).catch(failureCallback);
 ```
 	
 **2. Describe the async/await keywords**	
