@@ -47,17 +47,21 @@ https://angular.io/guide/two-way-binding
 In a parent/children relationship between components, a two-way-data-binding is observed when the data flow in both ways. It's performed when the parent sends a value to the child through an @Input and receives a value from an @Output event from the child
 
 Parent:
+```html
 <app-sizer [(size)]="fontSizePx"></app-sizer>
+```
 
 Child:
+```javascript
 export class SizerComponent {
-
   @Input()  size: number | string;
   @Output() sizeChange = new EventEmitter<number>();
 }
+```
 
-In forms, a two-way-data-binding is implemented by NgModel in template-driven forms.
+A two-way-data-binding is implemented by NgModel in template-driven forms.
 
+```javascript
 import { Component } from '@angular/core';
 
 @Component({
@@ -69,12 +73,11 @@ import { Component } from '@angular/core';
 export class FavoriteColorComponent {
   favoriteColor = '';
 }
+```
 
-Difference between template-driven and reactive forms:
+**What's the difference between template-driven and reactive forms?**
 https://angular.io/guide/forms-overview
 
 
 Descreva o ecossistema do Node.
-
-Quais as diferenças entre AngularJS, Angular 2+ e React?
 
