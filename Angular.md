@@ -1,3 +1,19 @@
+**Describe the main elements of an Angular application**
+
+**What is Typescript? What are the advantages of using such a language?**
+
+**How navigation works in Angular?**
+
+**Give some examples and usages of two built-in directives**
+
+**How to implement dependency injection in Angular**
+
+**What are Observables? Give some real use cases**
+
+**What's the difference between Subject and RepeatableSubject?
+
+**How to send data from and to a Component?
+
 **What's the difference between a Directive and a Component Angular?**
 
 Directives add behaviour to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
@@ -78,3 +94,8 @@ export class FavoriteColorComponent {
 **What's the difference between template-driven and reactive forms?**
 https://angular.io/guide/forms-overview
 
+**How to validate forms in Angular?**
+
+**When an Angular component changes, how do other components in the components tree are notified of the change?**
+
+ 
