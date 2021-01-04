@@ -78,6 +78,3 @@ export class FavoriteColorComponent {
 **What's the difference between template-driven and reactive forms?**
 https://angular.io/guide/forms-overview
 
-
-Descreva o ecossistema do Node.
-
