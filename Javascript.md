@@ -45,30 +45,32 @@ doSomething().then(function(result) {
 ```
 	
 **2. Describe the async/await keywords**	
+
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
 
 Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
 
+```javascript
 function resolveAfter2Seconds() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve('resolved');
-    }, 2000);
-  });
+   return new Promise(resolve => {
+      setTimeout(() => {
+         resolve('resolved');
+      }, 2000);
+   });
 }
 
 async function asyncCall() {
-  console.log('calling');
-  const result = await resolveAfter2Seconds();
-  console.log(result);
-  // expected output: "resolved"
+   console.log('calling');
+   const result = await resolveAfter2Seconds();
+   console.log(result);
+   // expected output: "resolved"
 }
 
 asyncCall();
-
+```
 Because of await keyword, asyncCall() will be frozen until resolveAfter2Secouds() is completed. If we remove await, the execution continues and prints undefined.
 
-What is Closure in Javascript?
+**3. What is Closure in Javascript?**
 When you create a function in Javascript, a closure is created and gives you access to the outer scope from inside the function and remembers the lexical environment it was declared.  
 
 Consider the example:
