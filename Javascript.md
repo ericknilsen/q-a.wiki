@@ -1,7 +1,7 @@
 
 
 
-**1. What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
+**What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
@@ -44,7 +44,7 @@ doSomething().then(function(result) {
 }).catch(failureCallback);
 ```
 	
-**2. Describe the async/await keywords**	
+**Describe the async/await keywords**	
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
 
@@ -70,7 +70,7 @@ asyncCall();
 ```
 Because of await keyword, asyncCall() will be frozen until resolveAfter2Secouds() is completed. If we remove await, the execution continues and prints undefined.
 
-**3. What is Closure in Javascript?**
+**What is Closure in Javascript?**
 
 When you create a function in Javascript, a closure is created and gives you access to the outer scope from inside the function and remembers the lexical environment it was declared.  
 
@@ -87,13 +87,13 @@ console.log(sum10(2)); // 12
 ```
 add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
 
-**4. Is Javascript single-threaded or multithreaded?**
+**Is Javascript single-threaded or multithreaded?**
 
 In the context of programming, Parallelism is the utilization of multiple threads in an operating system. Routines are able to run at the same time regardless of execution order. JavaScript, however, is single-threaded and only one line of code can be executed at any given time.
 
 Javascript is non-blocking. It means that your program can wait for I/O while it processes something else. Javascript uses events and callbacks to notify your program that an I/O operation is finished. 
 
-**5. How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
+**How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
 
 Javascript processes events in a sincronous way from an event queue (FIFO): 
 ```javascript
@@ -105,17 +105,22 @@ while (queue.waitForMessage()) {
 Every time a new event is triggered (e.g. button clicked), a new message is added to the queue. Every message is fully processed before it processes a new one. 
 
 
-Explique como parâmetros podem ser passados a uma função Javascript
+**How parameters are passed to a Javascript function?**
 
-Qual a diferença entre let e var em Javascript?
+**What's the difference and use cases for let and var in Javascript?**
 
-Qual a diferença entre prototype em Javascript e herança em outras linguagens?
- 
-Dê um exemplo de uso de operators do RxJS (map, filter, concat).
+**What's the difference between Javascript prototype and inheritance in other languages?**
 
-Implemente o método abaixo:
+**Implement the following method:**
+```javascript
 “hello”.repeatstring(3)
 // output: hellohellohello
+```
+ 
+**How to implement reactive programming in Javascript?**
+
+Implemente o método abaixo:
+
 
 
 
