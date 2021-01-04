@@ -2,7 +2,7 @@
 
 Directives add behaviour to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
 
-```typescript
+```javascript
 import {Directive} from '@angular/core'; 
 
 @Directive({ 
