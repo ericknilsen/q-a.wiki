@@ -23,7 +23,7 @@ The Promise object represents the eventual completion (or failure) of an asynchr
 
 Before Promises, to be able to use the result of an asyncronous calls into another callback in sequence, you had to implement the callbacks inside the others, what is called callback hell: 
 
-```
+```javascript
 doSomething(function(result) { 
 doSomethingElse(result, function(newResult) { 
 doThirdThing(newResult, function(finalResult) { 
