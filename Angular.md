@@ -3,8 +3,17 @@
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
 * **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in **node_modules** depends on this file.
-* **karma.js** contains the configuration for testing with Karma. For example, if you need to run your unit tests in different threads to improve performance, this is the file to be changed. End to end and unit tests are spec files: *.spec.js.
+* **package-lock.json**
+* **karma.js** contains the configuration for testing with Karma. For example, if you need to run your unit tests in different threads to improve performance, this is the file to be changed by adding
+```json
+parallelOptions: {
+  executors: 4,
+  shardStrategy: 'round-robin'
+}
+```
+End to end and unit tests are spec files: *.spec.js.
 * **main.js** is the main entry point for your application. Compiles the application with the JIT compiler and bootstraps the application's root module (AppModule) to run in the browser. 
+* tsconfig.json has the Typescript configuration options. Among other options, you can define the path for the compiled Javascript files using 'outDir' option. 
 
 **What is Typescript? What are the advantages of using such a language?**
 
