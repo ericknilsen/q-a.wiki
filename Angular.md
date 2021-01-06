@@ -1,4 +1,4 @@
-**Describe the main elements of an Angular application**
+**Describe the main elements of Angular Workspace and project file structure**
 
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
