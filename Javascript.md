@@ -105,6 +105,7 @@ while (queue.waitForMessage()) {
 }
 ```
 
+Take a look at this code:
 ```javascript
 console.log('Hi');
 setTimeout(function cb1() { 
