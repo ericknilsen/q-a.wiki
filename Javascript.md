@@ -3,8 +3,6 @@
 
 **What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
 
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
-
 A Callback is a function passed as an argument to another function:
 ```javascript
 function myDisplayer(some) {
@@ -19,9 +17,11 @@ function myCalculator(num1, num2, myCallback) {
 myCalculator(5, 5, myDisplayer);
 ```
 
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises](Reference)
+
 The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
 
-Before Promises, to be able to use the result of an asyncronous calls into another callback in sequence, you had to implement the callbacks inside the others, what is called callback hell: 
+Before Promises, to be able to use the result of an asyncronous calls into another callback in sequence, you had to implement the callbacks inside the others, what is called callback hell or pyramid of doom: 
 
 ```javascript
 doSomething(function(result) { 
