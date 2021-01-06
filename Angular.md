@@ -31,25 +31,27 @@ End to end and unit tests are spec files: *.spec.js.
 
 **What's the difference between a Directive and a Component in Angular?**
 
-Directives add behavior to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
+Directives add behavior to an existing DOM element or an existing component instance. One example use case for a directive would be to change the element style background:
 
 ```javascript
-import {Directive} from '@angular/core'; 
+//src/app/myDirective/MyErrorDirective.ts
+import { Directive, ElementRef } from "@angular/core";
 
-@Directive({ 
-   selector: "[logOnClick]", 
-   hostListeners: { 'click': 'onClick()', }, 
-}) 
-class LogOnClick { 
-   constructor() {} 
-   onClick() { console.log('Element clicked!'); } 
+@Directive({
+  selector: "[my-error]"
+})
+export class MyErrorDirective {
+  constructor(elr: ElementRef) {
+    elr.nativeElement.style.background = "red";
+  }
 }
 ```
 	
 Which would be used like so:
 
 ```html
-<button logOnClick>I log when clicked!</button>
+#src/app/app.component.html
+<h1 my-error>Hello {{name}}</h1>
 ```
 
 See the full code [here](https://codesandbox.io/s/admiring-turing-7fqkg).
