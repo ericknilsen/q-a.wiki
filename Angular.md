@@ -29,7 +29,7 @@ End to end and unit tests are spec files: *.spec.js.
 
 **How to send data from and to a Component?**
 
-**What's the difference between a Directive and a Component Angular?**
+**What's the difference between a Directive and a Component in Angular?**
 
 Directives add behavior to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
 
