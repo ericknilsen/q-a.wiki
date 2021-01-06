@@ -3,7 +3,7 @@
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
 * **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in **node_modules** depends on this file.
-* **package-lock.json**
+* **package-lock.json** provides version information for all packages installed into **node_modules** by the npm client. If you use the yarn client, this file will be yarn.lock instead. This file keeps specific dependency versions, preventing installation errors if a new version of the dependency is released. While **node_modules** should never be committed to a repository, it's a good practice to commit **package-lock.json**.   
 * **karma.js** contains the configuration for testing with Karma. For example, if you need to run your unit tests in different threads to improve performance, this is the file to be changed by adding
 ```javascript
 parallelOptions: {
@@ -12,8 +12,8 @@ parallelOptions: {
 }
 ```
 End to end and unit tests are spec files: *.spec.js.
-* **main.js** is the main entry point for your application. Compiles the application with the JIT compiler and bootstraps the application's root module (AppModule) to run in the browser. 
-* tsconfig.json has the Typescript configuration options. Among other options, you can define the path for the compiled Javascript files using 'outDir' key. 
+* **main.js** is the main entry point for your application. It compiles the application with the JIT compiler and bootstraps the application's root module (AppModule) to run in the browser. 
+* **tsconfig.json** has the Typescript configuration options. Among other options, you can define the path for the compiled Javascript files using 'outDir' key. 
 
 **What is Typescript? What are the advantages of using such a language?**
 
