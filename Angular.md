@@ -1,5 +1,7 @@
 **Describe the main elements of an Angular application**
 
+![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
+
 **What is Typescript? What are the advantages of using such a language?**
 
 **How navigation works in Angular?**
