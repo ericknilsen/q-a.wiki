@@ -77,7 +77,7 @@ When you create a function in Javascript, a closure is created and gives you acc
 Consider the example:
 ```javascript
 function sum(x) {
-	return (y) => x+y;
+   return (y) => x+y;
 }
 
 let sum5 = sum(5);
