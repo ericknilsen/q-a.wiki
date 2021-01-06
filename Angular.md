@@ -2,6 +2,8 @@
 
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
+* **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in node_modules depends on this file.
+
 **What is Typescript? What are the advantages of using such a language?**
 
 **How navigation works in Angular?**
