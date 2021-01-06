@@ -50,7 +50,7 @@ export class MyErrorDirective {
 Which would be used like so:
 
 ```html
-//src/app/app.component.html
+#src/app/app.component.html
 <h1 my-error>Hello {{name}}</h1>
 ```
 
