@@ -2,7 +2,8 @@
 
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
-* **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in node_modules depends on this file.
+* **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in **node_modules** depends on this file.
+* **karma.js** contains the configuration for testing with Karma. If you need to run your unit tests in different threads to improve performance, this is the file. End to end and unit tests are spec files: *.spec.js.
 
 **What is Typescript? What are the advantages of using such a language?**
 
