@@ -52,6 +52,8 @@ Which would be used like so:
 <button logOnClick>I log when clicked!</button>
 ```
 
+See the full code [here](https://codesandbox.io/s/admiring-turing-7fqkg).
+
 A component, rather than adding/modifying behavior, actually creates its own view (hierarchy of DOM elements) with attached behavior. 
 
 ```javascript
