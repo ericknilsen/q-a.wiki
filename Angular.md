@@ -1,4 +1,4 @@
-**Describe the main elements of Angular Workspace and project file structure**
+**Describe the main elements of Angular Workspace and project file structure.**
 
 ![Angular](https://www.techgeeknext.com/img/angular-spring-boot/angular-project%20structure.png)
 
@@ -19,11 +19,11 @@ End to end and unit tests are spec files: *.spec.js.
 
 **How navigation works in Angular?**
 
-**Give some examples and usages of two built-in directives**
+**Give some examples and usages of two built-in directives.**
 
-**How to implement dependency injection in Angular**
+**How to implement dependency injection in Angular?**
 
-**What are Observables? Give some real use cases**
+**What are Observables? Give some real use cases.**
 
 **What's the difference between Subject and RepeatableSubject?**
 
@@ -31,7 +31,7 @@ End to end and unit tests are spec files: *.spec.js.
 
 **What's the difference between a Directive and a Component Angular?**
 
-Directives add behaviour to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
+Directives add behavior to an existing DOM element or an existing component instance. One example use case for a directive would be to log a click on an element:
 
 ```javascript
 import {Directive} from '@angular/core'; 
@@ -52,7 +52,7 @@ Which would be used like so:
 <button logOnClick>I log when clicked!</button>
 ```
 
-A component, rather than adding/modifying behaviour, actually creates its own view (hierarchy of DOM elements) with attached behaviour. 
+A component, rather than adding/modifying behavior, actually creates its own view (hierarchy of DOM elements) with attached behavior. 
 
 ```javascript
 import {Component, View} from '@angular/core'; 
