@@ -95,6 +95,9 @@ Javascript is non-blocking. It means that your program can wait for I/O while it
 
 **How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
 
+The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
+Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
+
 Javascript processes events in a sincronous way from an event queue (FIFO): 
 ```javascript
 while (queue.waitForMessage()) { 
@@ -102,8 +105,7 @@ while (queue.waitForMessage()) {
 }
 ```
 
-Every time a new event is triggered (e.g. button clicked), a new message is added to the queue. Every message is fully processed before it processes a new one. 
-
+[Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
 
 **How parameters are passed to a Javascript function?**
 
