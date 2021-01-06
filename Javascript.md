@@ -105,6 +105,14 @@ while (queue.waitForMessage()) {
 }
 ```
 
+```javascript
+console.log('Hi');
+setTimeout(function cb1() { 
+    console.log('cb1');
+}, 5000);
+console.log('Bye');
+```
+
 ![Event Loop](https://miro.medium.com/max/700/1*TozSrkk92l8ho6d8JxqF_w.gif)
 
 [Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
