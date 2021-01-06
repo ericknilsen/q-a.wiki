@@ -34,7 +34,7 @@ End to end and unit tests are spec files: *.spec.js.
 Directives add behavior to an existing DOM element or an existing component instance. One example use case for a directive would be to change the element style background:
 
 ```javascript
-//src/app/myDirective/MyErrorDirective.ts
+#src/app/myDirective/MyErrorDirective.ts
 import { Directive, ElementRef } from "@angular/core";
 
 @Directive({
