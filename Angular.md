@@ -5,7 +5,7 @@
 * **package.json** provides npm dependencies configuration that is available to all projects in the workspace. The content in **node_modules** depends on this file.
 * **package-lock.json**
 * **karma.js** contains the configuration for testing with Karma. For example, if you need to run your unit tests in different threads to improve performance, this is the file to be changed by adding
-```json
+```javascript
 parallelOptions: {
   executors: 4,
   shardStrategy: 'round-robin'
