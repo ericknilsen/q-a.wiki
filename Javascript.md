@@ -52,12 +52,12 @@ function calculateSumAfter2Sec(a, b, callback) {
 calculateSumAfter2Sec(1, 2, function (r1) {
   calculateSumAfter2Sec(3, r1, function (r2) {
     calculateSumAfter2Sec(4, r2, function (r3) {
-      console.log("CBH sum is: " + r3); //10
+      console.log("Callback sum is: " + r3); //10
     });
   });
 });
 ```
-Now 10 is printed as the value of _r3_ because the callback functions are registered to be called when the event has been processed. The problem with this approach is that we tend to make multiple calls (e.g. to backend or Apis) and each of them depends on the previous call.
+Now 10 is printed as the value of _r3_ because the callback functions were registered to be called when the event has been processed. The problem with this approach is that we tend to make multiple calls (e.g. to backends or APIs) and each of them depends on the previous call.
 So, the structure of the code tends to look like a pyramid. This is what is called callback hell or pyramid of doom. Promises were designed to overcome this.    
 
 The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
