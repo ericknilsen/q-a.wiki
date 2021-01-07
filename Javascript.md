@@ -80,7 +80,7 @@ calculateSumAfter1SecWithPromises(1, 2)
   .then((r3) => console.log("Promises sum is: " + r3));
 ```
 
-Full code [https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js](here)
+Full code ![https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js](here)
 
 **Describe the async/await keywords**	
 
