@@ -21,7 +21,7 @@ JavaScript is a single-threaded concurrent language. It has a single call stack.
 
 What happens when there exist a few events in Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
 
-Suppose we want to calculate a sequence of sums after two seconds, using the result of the current sum as the paremeter of the next. The _calculateSumAfter2Sec_ function below is assyncronous by definition:
+Suppose we want to calculate a sequence of sums after two seconds, using the result of the current sum as the paremater of the next. The _calculateSumAfter2Sec_ function below is assyncronous by definition
 ```javascript
 function calculateSumAfter2Sec(a, b) {
   setTimeout(function () {
