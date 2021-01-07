@@ -84,8 +84,6 @@ Full code [here](https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js)
 
 **Describe the async/await keywords**	
 
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
-
 Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
 Back to the _calculateSumAfter2Sec_ example:
 ```javascript
@@ -134,7 +132,7 @@ Javascript is non-blocking. It means that your program can wait for I/O while it
 
 **Describe Workers in Javascript.**
 
-**How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
+**How does Event Loop work in Javascript?**
 
 The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
 Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
