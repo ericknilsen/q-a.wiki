@@ -107,6 +107,8 @@ asyncCall();
 ```
 Because of _await_ keyword, _asyncCall()_ will be frozen until _calculateSumAfter2SecWithAA()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
 
+**What is the lexical scope?**
+
 **What is Closure in Javascript?**
 
 When you create a function in Javascript, a closure is created and gives you access to the outer scope from inside the function and remembers the lexical environment it was declared.  
