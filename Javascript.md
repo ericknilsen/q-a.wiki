@@ -17,7 +17,7 @@ function myCalculator(num1, num2, myCallback) {
 myCalculator(5, 5, myDisplayer);
 ```
 
-JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue - it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
+JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue-it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
 
 What happens when there exist a few events in Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
 
@@ -49,40 +49,39 @@ function calculateSumAfter2Sec(a, b, callback) {
   }, 2000);
 }
 
-calculateSumAfter2Sec(1, 2, function (result1) {
-  calculateSumAfter2Sec(3, result1, function (result2) {
-    calculateSumAfter2Sec(4, result2, function (result3) {
-      console.log("CBH sum is: " + result3);
+calculateSumAfter2Sec(1, 2, function (r1) {
+  calculateSumAfter2Sec(3, r1, function (r2) {
+    calculateSumAfter2Sec(4, r2, function (r3) {
+      console.log("CBH sum is: " + r3); //10
     });
   });
 });
 ```
+Now 10 is printed as the value of _r3_ because the callback functions are registered to be called when the event has been processed. The problem with this approach is that we tend to make multiple calls (e.g. to backend or Apis) and each of them depends on the previous call.
+So, the structure of the code tends to look like a pyramid. This is what is called callback hell or pyramid of doom. Promises were designed to overcome this.    
 
 The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
 
-Before Promises, to be able to use the result of an asyncronous calls into another callback in sequence, you had to implement the callbacks inside the others, what is called callback hell or pyramid of doom: 
+With Promises you can simply chain the calls to get the same result:
 
 ```javascript
-doSomething(function(result) { 
-   doSomethingElse(result, function(newResult) { 
-      doThirdThing(newResult, function(finalResult) { 
-         console.log('Got the final result: ' + finalResult); 
-      },failureCallback); 
-   }, failureCallback); 
-}, failureCallback);
-```
-With Promises you can simply chain the callbacks to get the same result:
+function calculateSumAfter2SecWithPromises(a, b) {
+  return new Promise((resolve, reject) => {
+    setTimeout(function () {
+      let result = a + b;
+      resolve(result);
+    }, 2000);
+  });
+}
 
-```javascript
-doSomething().then(function(result) { 
-   return doSomethingElse(result); 
-}).then(function(newResult) { 
-   return doThirdThing(newResult); 
-}).then(function(finalResult) { 
-   console.log('Got the final result: ' + finalResult); 
-}).catch(failureCallback);
+calculateSumAfter1SecWithPromises(1, 2)
+  .then((r1) => calculateSumAfter1SecWithPromises(3, r1))
+  .then((r2) => calculateSumAfter1SecWithPromises(4, r2))
+  .then((r3) => console.log("Promises sum is: " + r3));
 ```
-	
+
+Full code [https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js](here)
+
 **Describe the async/await keywords**	
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
