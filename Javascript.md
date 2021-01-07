@@ -74,9 +74,9 @@ function calculateSumAfter2SecWithPromises(a, b) {
   });
 }
 
-calculateSumAfter1SecWithPromises(1, 2)
-  .then((r1) => calculateSumAfter1SecWithPromises(3, r1))
-  .then((r2) => calculateSumAfter1SecWithPromises(4, r2))
+calculateSumAfter2SecWithPromises(1, 2)
+  .then((r1) => calculateSumAfter2SecWithPromises(3, r1))
+  .then((r2) => calculateSumAfter2SecWithPromises(4, r2))
   .then((r3) => console.log("Promises sum is: " + r3));
 ```
 
@@ -87,26 +87,27 @@ Full code [here](https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js)
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
 
 Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
-
+Back to the _calculateSumAfter2SecWithAA_ example:
 ```javascript
-function resolveAfter2Seconds() {
-   return new Promise(resolve => {
-      setTimeout(() => {
-         resolve('resolved');
-      }, 2000);
-   });
+function calculateSumAfter2SecWithAA(a, b) {
+  return new Promise((resolve, reject) => {
+    setTimeout(function () {
+      let result = a + b;
+      resolve(result);
+    }, 2000);
+  });
 }
 
 async function asyncCall() {
-   console.log('calling');
-   const result = await resolveAfter2Seconds();
-   console.log(result);
-   // expected output: "resolved"
+  const r1 = await calculateSumAfter2SecWithAA(1, 2);
+  const r2 = await calculateSumAfter2SecWithAA(3, r1);
+  const r3 = await calculateSumAfter2SecWithAA(4, r2);
+  console.log("async/await sum is: " + r3);
 }
 
 asyncCall();
 ```
-Because of await keyword, asyncCall() will be frozen until resolveAfter2Secouds() is completed. If we remove await, the execution continues and prints undefined.
+Because of _await_ keyword, _asyncCall()_ will be frozen until _resolveAfter2Secouds()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
 
 **What is Closure in Javascript?**
 
