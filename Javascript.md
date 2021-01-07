@@ -132,6 +132,8 @@ In the context of programming, Parallelism is the utilization of multiple thread
 
 Javascript is non-blocking. It means that your program can wait for I/O while it processes something else. Javascript uses events and callbacks to notify your program that an I/O operation is finished. However, there are some examples of blocking operations in Javascript, such as the _alert_ function.
 
+**Describe Workers in Javascript.**
+
 **How does Event Loop work in Javascript?** https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/EventLoop
 
 The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
