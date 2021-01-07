@@ -107,7 +107,7 @@ async function asyncCall() {
 
 asyncCall();
 ```
-Because of _await_ keyword, _asyncCall()_ will be frozen until _resolveAfter2Secouds()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
+Because of _await_ keyword, _asyncCall()_ will be frozen until _calculateSumAfter2SecWithAA()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
 
 **What is Closure in Javascript?**
 
