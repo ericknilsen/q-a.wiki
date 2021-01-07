@@ -3,7 +3,7 @@
 
 **What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
 
-A Callback is a function passed as an argument to another function:
+In a simple way, a Callback is a function passed as an argument to another function:
 ```javascript
 function myDisplayer(some) {
    document.getElementById("demo").innerHTML = some;
@@ -17,7 +17,45 @@ function myCalculator(num1, num2, myCallback) {
 myCalculator(5, 5, myDisplayer);
 ```
 
-[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises](Reference)
+JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue-it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
+What happens when there exist a few events in Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
+
+Suppose we want to calculate a sequence of sums after two seconds, using the result of the current sum as the paremeter of the next. Function calculateSumAfter2Sec below is assyncronous by definition:
+```javascript
+function calculateSumAfter2Sec(a, b) {
+  setTimeout(function () {
+    let result = a + b;
+    return result;
+  }, 2000);
+}
+
+function call() {
+  const r1 = calculateSumAfter2Sec(1, 2);
+  const r2 = calculateSumAfter2Sec(3, r1);
+  const r3 = calculateSumAfter2Sec(4, r2);
+  console.log("calculateSumAfter2Sec sum is: " + r3); //undefined
+}
+
+call();
+```
+r3 is undefined because when console.log is called, r1 is still being calculated. Using a Callback function is a way to solve this problem:
+
+```javascript
+function calculateSumAfter1Sec(a, b, callback) {
+  setTimeout(function () {
+    let result = a + b;
+    callback(result);
+  }, 1000);
+}
+
+calculateSumAfter1Sec(1, 2, function (result1) {
+  calculateSumAfter1Sec(3, result1, function (result2) {
+    calculateSumAfter1Sec(4, result2, function (result3) {
+      console.log("CBH sum is: " + result3);
+    });
+  });
+});
+```
 
 The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value.
 
