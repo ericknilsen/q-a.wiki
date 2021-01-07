@@ -87,7 +87,7 @@ Full code [here](https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js)
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
 
 Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
-Back to the _calculateSumAfter2SecWithAA_ example:
+Back to the _calculateSumAfter2Sec_ example:
 ```javascript
 function calculateSumAfter2SecWithAA(a, b) {
   return new Promise((resolve, reject) => {
