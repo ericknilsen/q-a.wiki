@@ -130,6 +130,26 @@ function bar() {
 foo(); // returns 10
 bar(); // returns 10
 ```
+In the example, the lexical scope of foo() consists of the global scope, which is the scope where it was declared. _bar()_ returns 10 because _foo()_ is declared in the same scope where _b = 5_. See what happens when _bar()_ declares and returns its own _foo()_ function: 
+
+```javascript
+let b = 5;
+function foo() {
+   let a = b + 5;
+   return a;
+}
+ 
+function bar() {
+   let b = 2;
+   function foo() {
+     let a = b + 5;
+     return a;
+   }
+   return foo();
+}
+```  
+Now _bar()_ returns 10 because _foo()_ is declared in the same scope where _b = 2_.
+
 Here a similar program using dynamic scope:
 ```javascript
 int b = 5;
@@ -148,7 +168,11 @@ int main() {
    bar(); // returns 7
    return 0;
 }
+
+foo(); // returns 10
+bar(); // returns 7
 ```
+Here _bar()_ returns 7 because the closest declaration of _b_ when _foo()_ is called is _b = 2_
 
 **What is Closure in Javascript?**
 
