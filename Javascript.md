@@ -108,7 +108,7 @@ asyncCall();
 Because of _await_ keyword, _asyncCall()_ will be frozen until _calculateSumAfter2SecWithAA()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
 
 **What is the lexical scope?**
-This [article](https://dmitripavlutin.com/javascript-scope/)explains the different kinds of scopes in Javascript.
+This [article](https://dmitripavlutin.com/javascript-scope/) explains the different kinds of scopes in Javascript.
 A general definition of scope is: The scope is a policy that manages the accessibility of variables.
 
 **What is Closure in Javascript?**
