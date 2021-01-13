@@ -112,27 +112,24 @@ Because of _await_ keyword, _asyncCall()_ will be frozen until _calculateSumAfte
 This [article](https://dmitripavlutin.com/javascript-scope/) explains the different kinds of scopes in Javascript.
 A general definition of scope is: scope is a policy that manages the accessibility of variables.
 
-JavaScript implements a scoping mechanism named lexical scoping (or static scoping). Lexical scoping means that the accessibility of variables is determined statically by the position of the variables within the nested function scopes: the inner function scope can access variables from the outer function scope.
+JavaScript and other imperative languages like C, C#, and Java implement a scoping mechanism named lexical scoping (or static scoping). Lexical scoping means that the accessibility of variables is determined statically by the position of the variables within the nested function scopes. On the other hand, functional languages tend to implement dynamic scope. Dynamic scoping means that when a symbol is referenced, the compiler/interpreter will walk up the symbol-table stack to find the correct instance of the variable to use.
 
-A formal definition of lexical scope: lexical scope consists of outer scopes determined statically. 
+Here an example in Javascript using static scope: 
 ```javascript
-function outerFunc() {
-  // the outer scope
-  let outerVar = 'I am from outside!';
-
-  function innerFunc() {
-    // the inner scope
-    console.log(outerVar); // 'I am from outside!'
-  }
-
-  return innerFunc;
+let b = 5;
+function foo() {
+   let a = b + 5;
+   return a;
 }
-
-const inner = outerFunc();
-inner();
+ 
+function bar() {
+   let b = 2;
+   return foo();
+}
+ 
+foo(); // returns 10
+bar(); // returns 10
 ```
-
-Because of lexical scope, JavaScript understand that _outerVar_ inside _innerFunc()_ corresponds to the variable _outerVar_ of _outerFunc()_
 
 **What is Closure in Javascript?**
 
