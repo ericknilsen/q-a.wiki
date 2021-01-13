@@ -130,6 +130,25 @@ function bar() {
 foo(); // returns 10
 bar(); // returns 10
 ```
+Here a similar program using dynamic scope:
+```javascript
+int b = 5;
+int foo() {
+   int a = b + 5;
+   return a;
+}
+ 
+int bar() {
+   int b = 2;
+   return foo();
+}
+ 
+int main() {
+   foo(); // returns 10
+   bar(); // returns 7
+   return 0;
+}
+```
 
 **What is Closure in Javascript?**
 
