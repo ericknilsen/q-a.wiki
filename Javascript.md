@@ -194,6 +194,12 @@ console.log(sum10(2)); // 12
 ```
 add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
 
+**How parameters are passed to a Javascript function?**
+
+
+**What's the difference and use cases for let and var in Javascript?**
+
+
 **Is Javascript single-threaded or multithreaded?**
 
 In the context of programming, Parallelism is the utilization of multiple threads in an operating system. Routines are able to run at the same time regardless of execution order. JavaScript, however, is single-threaded and only one line of code can be executed at any given time.
@@ -226,10 +232,6 @@ console.log('Bye');
 ![Event Loop](https://miro.medium.com/max/700/1*TozSrkk92l8ho6d8JxqF_w.gif)
 
 [Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
-
-**How parameters are passed to a Javascript function?**
-
-**What's the difference and use cases for let and var in Javascript?**
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
 
