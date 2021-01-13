@@ -147,8 +147,11 @@ function bar() {
    }
    return foo();
 }
+
+foo(); // returns 10
+bar(); // returns 7
 ```  
-Now _bar()_ returns 10 because _foo()_ is declared in the same scope where _b = 2_.
+Now _bar()_ returns 7 because _foo()_ is declared in the same scope where _b = 2_.
 
 Here a similar program using dynamic scope:
 ```javascript
