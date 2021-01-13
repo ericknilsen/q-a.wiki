@@ -108,8 +108,31 @@ asyncCall();
 Because of _await_ keyword, _asyncCall()_ will be frozen until _calculateSumAfter2SecWithAA()_ is completed. If we remove the await keyword, the execution continues and prints undefined.
 
 **What is the lexical scope?**
+
 This [article](https://dmitripavlutin.com/javascript-scope/) explains the different kinds of scopes in Javascript.
-A general definition of scope is: The scope is a policy that manages the accessibility of variables.
+A general definition of scope is: scope is a policy that manages the accessibility of variables.
+
+JavaScript implements a scoping mechanism named lexical scoping (or static scoping). Lexical scoping means that the accessibility of variables is determined statically by the position of the variables within the nested function scopes: the inner function scope can access variables from the outer function scope.
+
+A formal definition of lexical scope: lexical scope consists of outer scopes determined statically. 
+```javascript
+function outerFunc() {
+  // the outer scope
+  let outerVar = 'I am from outside!';
+
+  function innerFunc() {
+    // the inner scope
+    console.log(outerVar); // 'I am from outside!'
+  }
+
+  return innerFunc;
+}
+
+const inner = outerFunc();
+inner();
+```
+
+Because of lexical scope, JavaScript understand that _outerVar_ inside _innerFunc()_ corresponds to the variable _outerVar_ of _outerFunc()_
 
 **What is Closure in Javascript?**
 
