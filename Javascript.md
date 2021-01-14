@@ -261,7 +261,16 @@ let bar = "bar2"; // SyntaxError: Identifier 'bar' has already been declared
 
 **How parameters are passed to a Javascript function?**
 
+In JavaScript, you cannot pass parameters by reference; that is, if you pass a variable to a function, its value is copied and handed to the function (pass by value). Therefore, the function can't change the variable. If you need to do so, you must wrap the value of the variable (e.g., in an array).
 
+```javascript
+function incRef(numberRef) {
+  numberRef[0]++;
+}
+var n = [7];
+incRef(n);
+console.log(n[0]);  // 8
+```
 
 **Is Javascript single-threaded or multithreaded?**
 
