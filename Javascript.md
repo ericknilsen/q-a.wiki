@@ -1,4 +1,27 @@
+**How does Event Loop work in Javascript?**
 
+The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
+Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
+
+Javascript processes events in a sincronous way from an event queue (FIFO): 
+```javascript
+while (queue.waitForMessage()) { 
+   queue.processNextMessage(); 
+}
+```
+
+Take a look at this code:
+```javascript
+console.log('Hi');
+setTimeout(function cb1() { 
+    console.log('cb1');
+}, 5000);
+console.log('Bye');
+```
+
+![Event Loop](https://miro.medium.com/max/700/1*TozSrkk92l8ho6d8JxqF_w.gif)
+
+[Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
 
 
 **What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
@@ -279,31 +302,6 @@ In the context of programming, Parallelism is the utilization of multiple thread
 Javascript is non-blocking. It means that your program can wait for I/O while it processes something else. Javascript uses events and callbacks to notify your program that an I/O operation is finished. However, there are some examples of blocking operations in Javascript, such as the _alert_ function.
 
 **Describe Workers in Javascript.**
-
-**How does Event Loop work in Javascript?**
-
-The Event Loop has one simple job — to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
-Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
-
-Javascript processes events in a sincronous way from an event queue (FIFO): 
-```javascript
-while (queue.waitForMessage()) { 
-   queue.processNextMessage(); 
-}
-```
-
-Take a look at this code:
-```javascript
-console.log('Hi');
-setTimeout(function cb1() { 
-    console.log('cb1');
-}, 5000);
-console.log('Bye');
-```
-
-![Event Loop](https://miro.medium.com/max/700/1*TozSrkk92l8ho6d8JxqF_w.gif)
-
-[Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
 
