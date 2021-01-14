@@ -195,7 +195,9 @@ console.log(sum10(2)); // 12
 add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
 
 **What's the difference and use cases for let and var in Javascript?**
-The main difference is the scoping rules. Variables declared by _var_ keyword are scoped to the immediate function body (hence the function scope) while _let_ variables are scoped to the immediate enclosing block denoted by _{ }_ (hence the block scope).
+
+The main difference is scoping rules, hoisting, global context, and redeclaration.
+* Scoping Rules: Variables declared by _var_ keyword are scoped to the immediate function body (hence the function scope) while _let_ variables are scoped to the immediate enclosing block denoted by _{ }_ (hence the block scope).
 
 ```javascript
 function run() {
@@ -214,7 +216,48 @@ function run() {
 
 run();
 ```
+* Hoisting: While variables declared with _var_ keyword are hoisted (initialized with _undefined_ before the code is run) which means they are accessible in their enclosing scope even before they are declared:
 
+```javascript
+function run() {
+  console.log(foo); // undefined
+  var foo = "Foo";
+  console.log(foo); // Foo
+}
+
+run();
+```
+
+_let_ variables are not initialized until their definition is evaluated. Accessing them before the initialization results in a _ReferenceError_. Variable said to be in "temporal dead zone" from the start of the block until the initialization is processed.
+
+```javascript
+function checkHoisting() {
+  console.log(foo); // ReferenceError
+  let foo = "Foo";
+  console.log(foo); // Foo
+}
+
+checkHoisting();
+```
+
+* Global Context: At the top level, _let_, unlike _var_, does not create a property on the global object:
+```javascript
+var foo = "Foo";  
+let bar = "Bar"; 
+
+console.log(window.foo); // Foo
+console.log(window.bar); // undefined
+```
+
+* Redeclaration: In strict mode, _var_ will let you re-declare the same variable in the same scope while _let_ raises a _SyntaxError_.
+```javascript
+'use strict';
+var foo = "foo1";
+var foo = "foo2"; // No problem, 'foo' is replaced.
+
+let bar = "bar1";
+let bar = "bar2"; // SyntaxError: Identifier 'bar' has already been declared
+```
 
 **How parameters are passed to a Javascript function?**
 
