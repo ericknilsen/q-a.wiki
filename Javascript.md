@@ -228,7 +228,7 @@ function run() {
 run();
 ```
 
-_let_ variables are not initialized until their definition is evaluated. Accessing them before the initialization results in a _ReferenceError_. Variable said to be in "temporal dead zone" from the start of the block until the initialization is processed.
+_let_ variables are not initialized until their definition is evaluated. Accessing them before the initialization results in a _ReferenceError_. A _let_ variable is said to be in the "temporal dead zone" from the start of the block until the initialization is processed.
 
 ```javascript
 function checkHoisting() {
