@@ -194,10 +194,30 @@ console.log(sum10(2)); // 12
 ```
 add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
 
+**What's the difference and use cases for let and var in Javascript?**
+The main difference is the scoping rules. Variables declared by _var_ keyword are scoped to the immediate function body (hence the function scope) while _let_ variables are scoped to the immediate enclosing block denoted by _{ }_ (hence the block scope).
+
+```javascript
+function run() {
+  var foo = "Foo";
+  let bar = "Bar";
+
+  console.log(foo, bar); // Foo Bar
+
+  {
+    let baz = "Bazz";
+    console.log(baz); // Bazz
+  }
+
+  console.log(baz); // ReferenceError
+}
+
+run();
+```
+
+
 **How parameters are passed to a Javascript function?**
 
-
-**What's the difference and use cases for let and var in Javascript?**
 
 
 **Is Javascript single-threaded or multithreaded?**
