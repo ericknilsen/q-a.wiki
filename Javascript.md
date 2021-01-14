@@ -314,7 +314,7 @@ Javascript is non-blocking. It means that your program can wait for I/O while it
 **How to implement reactive programming in Javascript?**
 
 
-**What is the first-class citizen in Javascript**
+**What is the first-class citizen in Javascript?**
 
 Functions in JavaScript are first-class citizens. What does first-class citizenship mean in general? First-class citizenship, within the world of programming, means that a given entity (such as a function) supports all the operational properties inherent to other entities; properties such as being able to be assigned to a variable, passed around as a function argument, returned from a function, etc. Basically, first-class citizenship simply means "being able to do what everyone else can do.".
 
