@@ -336,6 +336,8 @@ And the result is sent back to the page from _PrimeWorker.js_:
   postMessage(primes);
 ```  
 
+![Worker](https://miro.medium.com/max/589/1*DxjFOClEMAbh3XKzLJOEvQ.png)
+
 Take a look at the full [example](https://codepen.io/prosetech/pen/qeqGQR). 
 
 
