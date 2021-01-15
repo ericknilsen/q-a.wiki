@@ -351,6 +351,9 @@ JavaScript is a bit confusing for developers experienced in class-based language
 
 When it comes to inheritance, JavaScript only has one construct: objects. Each object has a private property that holds a link to another object called its prototype. That prototype object has a prototype of its own, and so on until an object is reached with null as its prototype. By definition, null has no prototype and acts as the final link in this prototype chain.
 
+This is the prototype chain of some Javascript structures:
+![Prototype chain](https://i.stack.imgur.com/d4bDt.png)
+
 **Implement the following method:**
 ```javascript
 “hello”.repeatstring(3)
