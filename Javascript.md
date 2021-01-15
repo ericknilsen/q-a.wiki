@@ -346,6 +346,9 @@ The code that a worker runs is always stored in a separate JavaScript file. This
 Check this [article](https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c) about Workers.
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
+JavaScript is a bit confusing for developers experienced in class-based languages (like Java or C++), as it is dynamic and does not provide a class implementation per se (the _class_ keyword is introduced in ES2015, but is syntactical sugar, JavaScript remains prototype-based).
+
+When it comes to inheritance, JavaScript only has one construct: objects. Each object has a private property that holds a link to another object called its prototype. That prototype object has a prototype of its own, and so on until an object is reached with null as its prototype. By definition, null has no prototype and acts as the final link in this prototype chain.
 
 **Implement the following method:**
 ```javascript
