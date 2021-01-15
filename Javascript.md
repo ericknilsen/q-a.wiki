@@ -376,4 +376,6 @@ typeof([]) //"object"
 typeof({}) //"object"
 let obj = new Object();
 typeof(obj) //"object"
+class Polygon {...}
+typeof(Polygon) //"function"
 ```
