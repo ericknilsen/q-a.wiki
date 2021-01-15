@@ -303,7 +303,7 @@ Javascript is non-blocking. It means that your program can wait for I/O while it
 
 **Suppose you need to run a time-consuming operation on your web site, such as calculating the factorial of a big number. What can you do to avoid the page to be frozen while the calculation is performed?**
 
-Check this [https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c](article) about Workers
+Check this [article](https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c) about Workers
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
 
