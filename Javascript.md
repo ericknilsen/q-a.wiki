@@ -392,3 +392,15 @@ typeof(obj) //"object"
 class Polygon {...}
 typeof(Polygon) //"function"
 ```
+
+Remember this: almost everything in Javascript is an object, including functions.
+BUT JavaScript-objects:
+* are NOT the same creatures as the 'objects' in other object-oriented-languages. An object in JS is simply a hashmap with key-value pairs. A key is always a string, and a value can be anything including strings, integers, booleans, functions, other objects, etc.
+* they are a collection of name-value-pairs.
+* all have a function of creation (its constructor).
+* all INHERIT the members of the prototype-object of its constructor and this is its prototype.
+* all functions are objects BUT NOT all objects are functions.
+* functions have a scope, objects NOT (a design flaw in my opinion).
+* Object, Function, Array, String, ... with first CAPITAL are functions!!!
+* it is more important the differences of JS objects and functions, than its commonnesses.
+* the name 'instance' in JS has a different meaning from the name 'instance' in knowledge-theory where an instance inherits the attributes of its generic-concept. In JS denotes only its constructor. JavaScript got the name 'instance' from 'class-based-inheritance' OOL (java) where it is an appropriate name because those objects inherit the attributes of classes. A better name for the JS-keyword 'instanceof' is 'objectof'.
