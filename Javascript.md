@@ -303,7 +303,45 @@ Javascript is non-blocking. It means that your program can wait for I/O while it
 
 **Suppose you need to run a time-consuming operation on your web site, such as calculating the factorial of a big number. What can you do to avoid the page to be frozen while the calculation is performed?**
 
-Check this [article](https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c) about Workers
+You can run the time-consuming operation in a distinct run flow using the _Worker_ object. You can create as many Workers as you need. The following example uses a _Worker_ to calculate prime numbers in a given interval:
+
+```javascript
+var worker = new Worker("PrimeWorker.js");
+```
+
+_PrimeWorker.js_ contains the time-consuming operation executed in backgroung. 
+
+Web pages and web workers communicate by exchanging messages. To send data to a worker, you call the worker's _postMessage()_ method:
+
+```javascript
+worker.postMessage(myData);
+```
+
+In the example, the page uses _postMessage()_ to send the number interval to the Worker:
+
+```javascript
+worker.postMessage(
+  { from: 1,
+    to: 20000 }
+);
+```
+
+And the result is sent back to the page from _PrimeWorker.js_:
+
+```javascript
+  // Using that number range, perform the prime number search.
+  var primes = findPrimes(fromNumber, toNumber);
+
+  // Now the search is finished. Send back the results.
+  postMessage(primes);
+```  
+
+Take a look at the full [example](https://codepen.io/prosetech/pen/qeqGQR). 
+
+
+The code that a worker runs is always stored in a separate JavaScript file. This design discourages newbie programmers from writing web worker code that attempts to use global variables or directly access elements on the page. Neither of these operations is possible. Why? Because bad things can happen if more than one thread attempts to manipulate the same data at the same time (race conditions). 
+
+Check this [article](https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c) about Workers.
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
 
