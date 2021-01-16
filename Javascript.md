@@ -366,9 +366,23 @@ This is the prototype chain of some Javascript structures:
 
 **Implement the following method:**
 ```javascript
-“hello”.repeatstring(3)
+"hello".repeat(3)
 // output: hellohellohello
 ```
+
+```javascript
+String.prototype.repeat = function(n) {
+  let result = '';
+  for (let i = 0; i < n; ++i) {
+      result += this;
+  }
+  console.log(result);
+}
+
+'hello'.repeat(3); //hellohellohello
+```
+
+**Why the result of _String.prototype.repeat_ is wrong if we use an arrow function instead?**
 
 **What is the first-class citizen in Javascript?**
 
