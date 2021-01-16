@@ -369,9 +369,6 @@ This is the prototype chain of some Javascript structures:
 “hello”.repeatstring(3)
 // output: hellohellohello
 ```
- 
-**How to implement reactive programming in Javascript?**
-
 
 **What is the first-class citizen in Javascript?**
 
@@ -405,3 +402,8 @@ BUT JavaScript-objects:
 * functions have a scope, objects NOT (a design flaw in my opinion).
 * Object, Function, Array, String, ... with first CAPITAL are functions.
 * the name 'instance' in JS has a different meaning from the name 'instance' in knowledge-theory where an instance inherits the attributes of its generic-concept. In JS it denotes only its constructor. JavaScript got the name 'instance' from the 'class-based-inheritance' OO language (Java) where it is an appropriate name because those objects inherit the attributes of classes. A better name for the JS-keyword 'instanceof' is 'objectof'.
+
+**How to implement reactive programming in Javascript?**
+
+
+Advanced topics in [1](https://blog.sessionstack.com/how-does-javascript-actually-work-part-1-b0bacc073cf), [2](https://blog.sessionstack.com/how-javascript-works-inside-the-v8-engine-5-tips-on-how-to-write-optimized-code-ac089e62b12e) and [3](https://blog.sessionstack.com/how-javascript-works-memory-management-how-to-handle-4-common-memory-leaks-3f28b94cfbec)
