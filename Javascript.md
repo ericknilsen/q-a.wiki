@@ -400,6 +400,8 @@ BUT JavaScript-objects:
 * all have a function of creation (its constructor).
 * all INHERIT the members of the prototype-object of its constructor and this is its prototype.
 * all functions are objects BUT NOT all objects are functions.
+* strings, numbers, booleans are primitives, not objects.
+* unlike objects, primitive values are immutable.
 * functions have a scope, objects NOT (a design flaw in my opinion).
 * Object, Function, Array, String, ... with first CAPITAL are functions.
 * the name 'instance' in JS has a different meaning from the name 'instance' in knowledge-theory where an instance inherits the attributes of its generic-concept. In JS it denotes only its constructor. JavaScript got the name 'instance' from the 'class-based-inheritance' OO language (Java) where it is an appropriate name because those objects inherit the attributes of classes. A better name for the JS-keyword 'instanceof' is 'objectof'.
