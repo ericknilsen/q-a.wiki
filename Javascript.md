@@ -301,7 +301,7 @@ In the context of programming, Parallelism is the utilization of multiple thread
 
 Javascript is non-blocking. It means that your program can wait for I/O while it processes something else. Javascript uses events and callbacks to notify your program that an I/O operation is finished. However, there are some examples of blocking operations in Javascript, such as the _alert_ function.
 
-**Suppose you need to run a time-consuming operation on your web site, such as calculating the factorial of a big number. What can you do to avoid the page to be frozen while the calculation is performed?**
+**Suppose you need to run a time-consuming operation on your website, such as calculating the factorial of a big number. What can you do to avoid the page being frozen while the calculation is performed?**
 
 You can run the time-consuming operation in a distinct run flow using the _Worker_ object. You can create as many Workers as you need. The following example uses a _Worker_ to calculate prime numbers in a given interval:
 
@@ -309,7 +309,7 @@ You can run the time-consuming operation in a distinct run flow using the _Worke
 var worker = new Worker("PrimeWorker.js");
 ```
 
-_PrimeWorker.js_ contains the time-consuming operation executed in backgroung. 
+_PrimeWorker.js_ contains the time-consuming operation executed in the background. 
 
 Web pages and web workers communicate by exchanging messages. To send data to a worker, you call the worker's _postMessage()_ method:
 
@@ -326,24 +326,34 @@ worker.postMessage(
 );
 ```
 
-And the result is sent back to the page from _PrimeWorker.js_:
+And _PrimeWorker.js_ sends the result back to the main page:
 
 ```javascript
   // Using that number range, perform the prime number search.
   var primes = findPrimes(fromNumber, toNumber);
 
+  function findPrimes(from, to) { ... }
+
   // Now the search is finished. Send back the results.
   postMessage(primes);
 ```  
 
-![Worker](https://miro.medium.com/max/589/1*DxjFOClEMAbh3XKzLJOEvQ.png)
+Getting data from the worker in the main page:
 
-Take a look at the full [example](https://codepen.io/prosetech/pen/qeqGQR). 
+```javascript
+worker.onmessage = function(event){
+  document.getElementById("result").innerHTML = event.data;
+};
+```
+
+
+
+![Worker](https://miro.medium.com/max/589/1*DxjFOClEMAbh3XKzLJOEvQ.png)
 
 
 The code that a worker runs is always stored in a separate JavaScript file. This design discourages newbie programmers from writing web worker code that attempts to use global variables or directly access elements on the page. Neither of these operations is possible. Why? Because bad things can happen if more than one thread attempts to manipulate the same data at the same time (race conditions). 
 
-Check this [article](https://medium.com/young-coder/a-simple-introduction-to-web-workers-in-javascript-b3504f9d9d1c) about Workers.
+Check this [article](https://www.w3schools.com/html/html5_webworkers.asp) about Workers.
 
 **What's the difference between Javascript prototype and inheritance in other languages?**
 
