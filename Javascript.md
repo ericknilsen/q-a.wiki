@@ -394,7 +394,7 @@ String.prototype.repeat = function(n) {
 
 **Why the result of _String.prototype.repeat_ is wrong if we use an arrow function instead?**
 
-In regular functions, the "this" keyword represented the object that called the function, which could be the window, the document, a button or whatever. In the previous example, the object calling the method is 'hello'. Then, this corresponds to 'hello' in this case. With arrow functions, the "this" keyword always represents the object that defined the arrow function.
+In regular functions, the "this" keyword represented the object that called the function, which could be the window, the document, a button or whatever. In the previous example, the object calling the method is 'hello'. Then, "this" corresponds to 'hello' in this case. With arrow functions, the "this" keyword always represents the object that defined the arrow function.
 
 ```javascript
 String.prototype.repeat = (n) => {
@@ -408,7 +408,7 @@ String.prototype.repeat = (n) => {
 'hello'.repeat(3); //[object Window][object Window][object Window]
 ```
 
-If you run it in the Chrome browser console, the result is [object Window] because the arrow function is defined in this object.
+If you run it in the Chrome browser console, the result is [object Window] because the arrow function is defined in the scope of Window object.
 
 **What is the first-class citizen in Javascript?**
 
