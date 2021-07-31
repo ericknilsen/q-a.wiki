@@ -394,6 +394,22 @@ String.prototype.repeat = function(n) {
 
 **Why the result of _String.prototype.repeat_ is wrong if we use an arrow function instead?**
 
+In regular functions, the "this" keyword represented the object that called the function, which could be the window, the document, a button or whatever. With arrow functions, the "this" keyword always represents the object that defined the arrow function.
+
+```javascript
+String.prototype.repeat = (n) => {
+  let result = '';
+  for (let i = 0; i < n; ++i) {
+      result += this;
+  }
+  console.log(result);
+}
+
+'hello'.repeat(3); //[object Window][object Window][object Window]
+```
+
+If you run it in the Chrome browser console, the result is [object Window] because the arrow function is defined in this object.
+
 **What is the first-class citizen in Javascript?**
 
 Functions in JavaScript are first-class citizens. What does first-class citizenship mean in general? First-class citizenship, within the world of programming, means that a given entity (such as a function) supports all the operational properties inherent to other entities; properties such as being able to be assigned to a variable, passed around as a function argument, returned from a function, etc. Basically, first-class citizenship simply means "being able to do what everyone else can do".
