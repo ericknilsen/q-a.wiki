@@ -3,7 +3,7 @@
 The Event Loop has one simple job - to monitor the Call Stack and the Callback Queue. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
 Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
 
-Javascript processes events in a sincronous way from an event queue (FIFO): 
+Javascript processes events in a synchronous way from an event queue (FIFO): 
 ```javascript
 while (queue.waitForMessage()) { 
    queue.processNextMessage(); 
@@ -40,16 +40,15 @@ function myCalculator(num1, num2, myCallback) {
 myCalculator(5, 5, myDisplayer);
 ```
 
-JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue-it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
+JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue - it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
 
-What happens when there exist a few events in Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
+What happens when a few events are in the Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
 
 Suppose we want to calculate a sequence of sums after two seconds, using the result of the current sum as the paremater of the next. The call to _calculateSumAfter2Sec_ function below is assyncronous by definition:
 ```javascript
 function calculateSumAfter2Sec(a, b) {
   setTimeout(function () {
-    let result = a + b;
-    return result;
+    return a + b;
   }, 2000);
 }
 
@@ -67,8 +66,7 @@ _r3_ is undefined because when _console.log_ is called, _r1_ is still being calc
 ```javascript
 function calculateSumAfter2Sec(a, b, callback) {
   setTimeout(function () {
-    let result = a + b;
-    callback(result);
+    callback(a + b);
   }, 2000);
 }
 
@@ -91,8 +89,7 @@ With Promises you can simply chain the calls to get the same result:
 function calculateSumAfter2SecWithPromises(a, b) {
   return new Promise((resolve, reject) => {
     setTimeout(function () {
-      let result = a + b;
-      resolve(result);
+      resolve(a + b);
     }, 2000);
   });
 }
@@ -107,14 +104,13 @@ Full code [here](https://codesandbox.io/s/eloquent-sky-ovr98?file=/src/index.js)
 
 **Describe the async/await keywords**	
 
-Async functions are instances of the AsyncFunction constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
+Async functions are instances of the `AsyncFunction` constructor, and the await keyword is permitted within them. The async and await keywords enable asynchronous, promise-based behavior to be written in a cleaner style, avoiding the need to explicitly configure promise chains.
 Back to the _calculateSumAfter2Sec_ example:
 ```javascript
 function calculateSumAfter2SecWithAA(a, b) {
   return new Promise((resolve, reject) => {
     setTimeout(function () {
-      let result = a + b;
-      resolve(result);
+      resolve(a + b);
     }, 2000);
   });
 }
