@@ -1,6 +1,6 @@
 **How does Event Loop work in Javascript?**
 
-The Event Loop has one simple job - to monitor the Call Stack and the Callback Queue. The Call Stack is a mechanism for an interpreter (like the JS interpreter in the browser) to keep track of the functions called in a script. The event queue is responsible for sending new functions to the stack for processing. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
+The Event Loop has one simple job - to monitor the **Call Stack** and the **Event Queue**. The Call Stack is a mechanism for an interpreter (like the JS interpreter in the browser) to keep track of the functions called in a script. The Event Queue is responsible for sending new functions to the Call Stack for processing. If the Call Stack is empty, it will take the first event from the queue and will push it to the Call Stack, which effectively runs it.
 Such an iteration is called a tick in the Event Loop. Each event is just a function callback.
 
 Javascript processes events in a synchronous way from an event queue (FIFO): 
@@ -21,7 +21,11 @@ console.log('Bye');
 
 ![Event Loop](https://miro.medium.com/max/700/1*TozSrkk92l8ho6d8JxqF_w.gif)
 
+
+The functions are placed in the Call Stack in the same order as defined in the script file. Because `cb1()` is a callback function and it's passed as a param to an async caller (`setTimeout`), `cb1()` is registered as an event in the Event Queue. Once the callback is returned, the Event Queue places `cb1()` in the Call Stack to be executed.
+
 [Reference](https://blog.sessionstack.com/how-javascript-works-event-loop-and-the-rise-of-async-programming-5-ways-to-better-coding-with-2f077c4438b5)
+
 
 
 **What are the differences between Callbacks and Promises? How Promises solve the callback hell problem?**
