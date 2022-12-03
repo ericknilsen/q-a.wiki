@@ -44,9 +44,9 @@ function myCalculator(num1, num2, myCallback) {
 myCalculator(5, 5, myDisplayer);
 ```
 
-JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired it gets queued up in the Message Queue. Event Loop checks keep on checking if there is an event present in the Queue - it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
+JavaScript is a single-threaded concurrent language. It has a single call stack. Whenever an event is fired, it gets queued up in the Event Queue. Event Loop keeps on checking if there is an event present in the Queue - it processes it and removes the event from the queue. So as long as there are events in the Queue, the event loop is active.
 
-What happens when a few events are in the Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Message Queue but also a function that gets called when the event has been processed. This function is called a callback.
+What happens when a few events are in the Queue already? The event gets lined up waiting for its turn. But how does the piece of code knows that the event has been processed at a point in time? Now here comes the concept of Callbacks. You don't just queue the event in Event Queue but also a function that gets called when the event has been processed. This function is called a callback.
 
 Suppose we want to calculate a sequence of sums after two seconds, using the result of the current sum as the paremater of the next. The call to _calculateSumAfter2Sec_ function below is assyncronous by definition:
 ```javascript
