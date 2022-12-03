@@ -215,7 +215,7 @@ let sum10 = sum(10);
 console.log(sum5(2)); // 7
 console.log(sum10(2)); // 12
 ```
-add5 and add10 are both closures. They share the same function body definition but store different lexical environments. In add5's lexical environment, x is 5, while in the lexical environment for add10, x is 10.
+sum5 and sum10 are both closures. They share the same function body definition but store different lexical environments. In sum5's lexical environment, x is 5, while in the lexical environment for sum10, x is 10.
 
 **What's the difference and use cases for let and var in Javascript?**
 
