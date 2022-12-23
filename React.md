@@ -2,6 +2,7 @@
 * React is a lib, not a framework: Angular or Ember are frameworks where some decisions are already made for you. It means that you need to **extend** the framework to build your own application. React is just a library and you need to make all decisions by yourself. A lib is a set of functions that you **import** to create new applications. The React lib focuses on helping you to build user interfaces using components.
 
 * JSX
+
 JSX stands for JavaScript XML. JSX allows us to write HTML in React components. JSX makes it easier to write and add HTML in React.
 
 We can create React elements without JSX, but it'd look like this:
