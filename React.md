@@ -27,7 +27,7 @@ Web browsers cannot read JSX directly. This is because they are built to only re
 
 * **Components:** are the building blocks of any React application, and a single app usually consists of multiple components. It splits the user interface into independent, reusable parts that can be processed separately.
 
-A **Class** component must include the extends React.Component statement. This statement creates an inheritance to React.Component, and gives your component access to `React.Component` functions.
+A **Class** component must include the extends `React.Component` statement. This statement creates an inheritance to React.Component, and gives your component access to `React.Component` functions.
 
 The component also requires a `render()` method, this method returns HTML.
 
