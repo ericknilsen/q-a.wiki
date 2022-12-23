@@ -27,6 +27,26 @@ Web browsers cannot read JSX directly. This is because they are built to only re
 
 * **Components:** are the building blocks of any React application, and a single app usually consists of multiple components. It splits the user interface into independent, reusable parts that can be processed separately.
 
+A **Class** component must include the extends React.Component statement. This statement creates an inheritance to React.Component, and gives your component access to `React.Component` functions.
+
+The component also requires a `render()` method, this method returns HTML.
+
+```javascript
+class Car extends React.Component {
+  render() {
+    return <h2>Hi, I am a Car!</h2>;
+  }
+}
+```
+
+A **Function** component also returns HTML, and behaves much the same way as a Class component, but Function components can be written using much less code, are easier to understand.
+
+```javascript
+function Car() {
+  return <h2>Hi, I am a Car!</h2>;
+}
+```
+
 
 **What is a prop in React?**
 
